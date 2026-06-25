@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <!-- 
+      ⭐ CODIFICACIÓN DEL DOCUMENTO
+      UTF-8 permite usar tildes, ñ y emojis sin errores.
+      Es el estándar moderno para cualquier aplicación web.
+    -->
+    <meta charset="UTF-8" />
+
+    <!-- 
+      ⭐ RESPONSIVE DESIGN
+      Esta meta es OBLIGATORIA para que tu web se vea bien en móviles.
+      Sin ella, la página se vería ampliada y Tailwind no funcionaría correctamente.
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- 
+      ⭐ DESCRIPCIÓN PARA SEO
+      Google usa esta descripción para mostrar tu web en los resultados.
+      Es importante que sea clara, corta y descriptiva.
+    -->
+    <meta 
+      name="description" 
+      content="CookBook Explorer Pro — Explora recetas, busca platos por ingredientes y organiza tu semana con el planificador MealPlanner. Hecho con Vue 3, Pinia y Tailwind."
+    />
+
+    <!-- 
+      ⭐ AUTOR DEL PROYECTO
+      No afecta al SEO, pero es buena práctica incluirlo.
+    -->
+    <meta name="author" content="MARIA" />
+
+    <!-- 
+      ⭐ COLOR DEL NAVEGADOR EN MÓVIL
+      Android usa este color para la barra superior del navegador.
+      Le da un toque profesional a tu app.
+    -->
+    <meta name="theme-color" content="#0f172a" />
+
+    <!-- 
+      ⭐ FAVICON DEL PROYECTO
+      Se carga desde /public/favicon.svg
+      Vite sirve automáticamente los archivos dentro de /public.
+    -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- 
+      ⭐ OPEN GRAPH (OG)
+      Controla cómo se ve tu web cuando la compartes en:
+      - WhatsApp
+      - Facebook
+      - LinkedIn
+      - Discord
+      - Telegram
+      Estas etiquetas hacen que tu proyecto se vea profesional al compartirlo.
+    -->
+    <meta property="og:title" content="CookBook Explorer Pro" />
+    <meta 
+      property="og:description" 
+      content="Explora recetas, guarda favoritas y planifica tus comidas semanales."
+    />
+    <!-- 
+      preview.png debe estar en /public
+      Si no existe, puedo crearte uno profesional.
+    -->
+    <meta property="og:image" content="/preview.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tusitio.com" />
+
+    <!-- 
+      ⭐ TWITTER CARDS
+      Controla cómo se ve tu web cuando se comparte en Twitter/X.
+      Similar a OpenGraph, pero adaptado a esta red social.
+    -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CookBook Explorer Pro" />
+    <meta 
+      name="twitter:description" 
+      content="Tu app de recetas y planificación semanal con Vue 3."
+    />
+    <meta name="twitter:image" content="/preview.png" />
+
+    <!-- 
+      ⭐ TÍTULO DEL PROYECTO
+      Aparece en la pestaña del navegador.
+      Puedes cambiarlo cuando quieras.
+    -->
+    <title>CookBook Explorer Pro</title>
+  </head>
+
+  <body>
+    <!-- 
+      ⭐ PUNTO DE MONTAJE DE VUE
+      Vue "inyecta" toda tu aplicación SPA dentro de este div.
+      Todo lo que ves en pantalla sale desde App.vue y el router.
+    -->
+    <div id="app"></div>
+
+    <!-- 
+      ⭐ ARCHIVO PRINCIPAL DE JAVASCRIPT
+      Vite carga /src/main.js como punto de entrada.
+      Aquí se crea la app Vue, se monta el router, Pinia, Tailwind, etc.
+    -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

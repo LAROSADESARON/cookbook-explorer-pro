@@ -1,0 +1,184 @@
+<template>
+  <div class="bg-white rounded-lg shadow p-4 flex flex-col">
+    <!-- ----------------------------------------------------------
+         ENCABEZADO DEL DÍA
+         Muestra el nombre del día y un indicador del estado
+    ----------------------------------------------------------- -->
+    <div class="flex justify-between items-center mb-2">
+      <h3 class="text-lg font-semibold capitalize">
+        {{ dayLabel }}
+      </h3>
+
+      <!-- Badge dinámico según si hay receta o no -->
+      <span
+        class="text-xs px-2 py-1 rounded-full"
+        :class="meal ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'"
+      >
+        {{ meal ? 'Con receta' : 'Vacío' }}
+      </span>
+    </div>
+
+    <!-- ----------------------------------------------------------
+         CONTENIDO PRINCIPAL
+         Si hay receta → muestra datos
+         Si no hay → mensaje vacío
+    ----------------------------------------------------------- -->
+    <div v-if="meal" class="mb-3">
+      <p class="font-medium text-slate-800">
+        {{ meal.strMeal }}
+      </p>
+      <p class="text-xs text-slate-500">
+        {{ meal.strArea }} · {{ meal.strCategory }}
+      </p>
+    </div>
+
+    <div v-else class="mb-3">
+      <p class="text-sm text-slate-500">
+        No hay receta asignada.
+      </p>
+    </div>
+
+    <!-- ----------------------------------------------------------
+         BOTONES DE ACCIÓN
+         - Asignar receta → abre modal
+         - Quitar receta → usa store.removeMeal()
+    ----------------------------------------------------------- -->
+    <div class="mt-auto flex gap-2">
+      <button
+        class="flex-1 px-3 py-1 text-sm rounded bg-emerald-500 text-white hover:bg-emerald-600"
+        @click="openAssignModal"
+      >
+        Asignar receta
+      </button>
+
+      <button
+        class="px-3 py-1 text-sm rounded bg-red-500 text-white hover:bg-red-600"
+        @click="remove"
+        :disabled="!meal"
+      >
+        Quitar
+      </button>
+    </div>
+
+    <!-- ----------------------------------------------------------
+         MODAL PARA SELECCIONAR RECETA
+         Se muestra cuando showModal = true
+    ----------------------------------------------------------- -->
+    <div
+      v-if="showModal"
+      class="fixed inset-0 bg-black/40 flex items-center justify-center z-50"
+    >
+      <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-4">
+        <h4 class="text-lg font-semibold mb-3">
+          Seleccionar receta para {{ dayLabel }}
+        </h4>
+
+        <!-- Lista de recetas disponibles -->
+        <div class="max-h-64 overflow-y-auto space-y-2 mb-4">
+          <div
+            v-for="mealItem in availableMeals"
+            :key="mealItem.idMeal"
+            class="border rounded p-2 flex justify-between items-center hover:bg-slate-50"
+          >
+            <div>
+              <p class="text-sm font-medium">
+                {{ mealItem.strMeal }}
+              </p>
+              <p class="text-xs text-slate-500">
+                {{ mealItem.strArea }} · {{ mealItem.strCategory }}
+              </p>
+            </div>
+
+            <button
+              class="px-2 py-1 text-xs rounded bg-emerald-500 text-white hover:bg-emerald-600"
+              @click="assign(mealItem)"
+            >
+              Asignar
+            </button>
+          </div>
+        </div>
+
+        <!-- Botón cerrar -->
+        <div class="flex justify-end gap-2">
+          <button
+            class="px-3 py-1 text-sm rounded bg-slate-200 hover:bg-slate-300"
+            @click="showModal = false"
+          >
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+// 📌 Importamos el store del planner
+import { usePlannerStore } from "@/stores/planner"
+
+export default {
+  name: "PlannerDayCard",
+
+  // ----------------------------------------------------------
+  // PROPS
+  // Recibimos:
+  // - day → nombre del día ("monday", "tuesday"...)
+  // - meal → receta asignada o null
+  // - availableMeals → lista de recetas para el modal
+  // ----------------------------------------------------------
+  props: {
+    day: { type: String, required: true },
+    meal: { type: Object, default: null },
+    availableMeals: { type: Array, default: () => [] }
+  },
+
+  data() {
+    return {
+      showModal: false // Controla si el modal está abierto
+    }
+  },
+
+  computed: {
+    // ----------------------------------------------------------
+    // dayLabel → convierte "monday" en "Lunes"
+    // ----------------------------------------------------------
+    dayLabel() {
+      const map = {
+        monday: "Lunes",
+        tuesday: "Martes",
+        wednesday: "Miércoles",
+        thursday: "Jueves",
+        friday: "Viernes",
+        saturday: "Sábado",
+        sunday: "Domingo"
+      }
+      return map[this.day]
+    },
+
+    // ----------------------------------------------------------
+    // planner → acceso directo al store
+    // ----------------------------------------------------------
+    planner() {
+      return usePlannerStore()
+    }
+  },
+
+  methods: {
+    // Abre el modal
+    openAssignModal() {
+      this.showModal = true
+    },
+
+    // Asigna una receta usando el store
+    assign(meal) {
+      this.planner.assignMeal(this.day, meal)
+      this.showModal = false
+    },
+
+    // Elimina la receta del día
+    remove() {
+      this.planner.removeMeal(this.day)
+    }
+  }
+}
+</script>

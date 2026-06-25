@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+/* Quitar azul y subrayado nativo */
+a, router-link {
+  @apply text-white no-underline;
+}
+
+
